@@ -306,3 +306,11 @@ AI(Claude 등)가 앱 데이터를 읽어 사용자가 준 엑셀 노무대장 �
 - 주민번호는 평문으로 조회되지 않습니다 (`dbToWorker`가 빈 문자열 반환). 수정 화면에서 필요할 때만 `get_resident_number` RPC로 별도 조회합니다.
 - **PWA는 자동 갱신됩니다.** `registerType: "prompt"`이지만 `main.tsx`의 `onNeedRefresh`가 확인 없이 즉시 `updateSW(true)`를 호출하고, 1시간 주기 + 탭 활성화 시점에 업데이트를 확인합니다. 현장 단말이 옛 캐시에 머물러 출퇴근이 안 되던 문제 때문에 의도적으로 이렇게 되어 있으니 되돌리지 마세요. 버전 확인은 화면에 표시되는 `__APP_VERSION__`으로.
 - 변경 후에는 최소한 `npm run lint`를 통과시키세요.
+
+## 8. 브랜치 흐름
+
+- `main`은 출시분, `develop`은 다음 출시분입니다.
+- 작업 브랜치(`feat/*`·`fix/*`·`docs/*`)는 **`develop`에서 따서 `develop`으로 PR**을 보냅니다.
+- `main`·`develop`에 직접 푸시하지 않습니다.
+- `main` 병합은 **출시할 때만** `develop`에서 합니다.
+- 출시된 앱이 깨진 급한 `fix/*`만 `main`에서 따서 `main`과 `develop` 양쪽에 넣습니다.
